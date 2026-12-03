@@ -72,7 +72,7 @@ Facts cited here are in [research.md](research.md).
 
 ## DD090 Timeline and search work without a connection
 
-**Decision:** The app keeps a thumbnail of 256 pixels for every item of the library on the phone, made during indexing (for a photo cut from the large thumbnail of DD130, for a video fetched from pCloud at that size), and keeps the index. So the timeline and search work offline for every indexed item. Opening an item offline shows a larger version if the item was opened before, else its thumbnail. Larger versions kept from viewing have a storage limit the user can set; thumbnails are not subject to it. An item indexing has not reached yet gets its thumbnail when first scrolled to; offline it shows a placeholder.
+**Decision:** The app keeps a thumbnail of 256 pixels for every item of the library on the phone, made during indexing (in M1 fetched from pCloud at that size for photos and videos alike, as DD220 says; from the clean-up milestone on a photo's is cut from the large thumbnail of DD130), and keeps the index. So the timeline and search work offline for every indexed item. Opening an item offline shows a larger version if the item was opened before, else its thumbnail. A larger version is the largest thumbnail pCloud makes of a photo (up to 2048 × 1024, about 300 KB), kept when the photo is opened; no larger version of a video is kept. Larger versions have a storage limit the user can set, 1 GB to begin with; thumbnails are not subject to it. An item indexing has not reached yet gets its thumbnail when first scrolled to; offline it shows a placeholder.
 
 **Reason:** Chosen by the human. A 256-pixel JPEG is about 15 KB, so 50,000 items take about 0.75 GB; the real figure is measured in M1.
 
@@ -177,7 +177,7 @@ A photo edited outside the app has a new checksum and counts as a new item: its 
 
 ## DD200 The date of an item comes from the best source it has
 
-**Decision:** The date an item is ordered and searched by is the first of: its capture date; a date in its file name (as phones and messengers write it); the earlier of the two dates pCloud holds for the file (created, modified). Times are shown as the camera stored them, without converting between time zones. An item without a capture date is marked as such in the index and is left out of time-ago throwbacks.
+**Decision:** The date an item is ordered and searched by is the first of: its capture date; a date in its file name (as phones and messengers write it); the earlier of the two dates pCloud holds for the file (created, modified). A date in a file name is either written out, as in `IMG_20240131_101530.jpg`, or a count of milliseconds since 1970 that falls between the year 2000 and today, as in `FB_IMG_1700000000000.jpg`. Capture dates and dates from file names are taken as written, without converting between time zones; pCloud's dates and millisecond counts are moments in time and are read in the phone's time zone, so that all items can be put in one order. An item without a capture date is marked as such in the index and is left out of time-ago throwbacks.
 
 **Reason:** Screenshots and items received by messenger have no capture date, and pCloud's date for a file is often the upload time; the Python tool found a capture date in 3,851 of 9,534 files of one folder.
 
@@ -194,3 +194,29 @@ A photo edited outside the app has a new checksum and counts as a new item: its 
 **Reason:** The numbers were chosen by the human: for persons the realistic bar for grouping on a phone; for clean-up "find most", accepting more declining.
 
 **Rules out:** Judging the result on public test sets instead of the user's library.
+
+## DD220 Each milestone adds its own part of indexing
+
+**Decision:** Indexing is made of parts, and the index records for every item which parts are done, failed or not possible. M1 Viewer has the parts checksum, capture date with GPS position, and the 256-pixel thumbnail, which M1 fetches from pCloud at that size for photos and videos alike. The large thumbnail of DD130 and what is computed from it (the perceptual fingerprint and the sharpness and compression figures, faces) come with the clean-up and persons milestones, and the nearest town with the places milestone. When a milestone adds a part, indexing goes over all items again for that part alone, under the conditions of DD060.
+
+**Reason:** Chosen by the human on 2026-12-03. The rules of the later parts are tested on the user's library before their milestones are planned (DD130, DD150), so building them in M1 would build on untested rules, and M1 would hold the hardest part of the app before a timeline is usable.
+
+**Rules out:** One indexing pass that computes everything in M1. Keeping the large thumbnails on the phone between milestones, which would take 10 GB or more for 50,000 photos.
+
+**Accepted limit:** Each later milestone starts with a further run of some nights before its results are complete.
+
+## DD230 What is hard to rename carries a neutral name
+
+**Decision:** The Android application id, the return address registered with pCloud for the login, and the app's folder in the user's pCloud account (DD180) carry a name that does not contain "pcloud". The human chooses that name in the story that sets up the project, and it is written here. The name shown to the user and the repository stay "pcloud-gallery" for now.
+
+**Reason:** Chosen by the human on 2026-12-03. The shown name may have to change before a public release because it contains pCloud's trademark; a changed application id would strand installed apps, and a changed folder would strand saved user decisions.
+
+**Rules out:** "pcloud" in any identifier an installed app or a saved file depends on.
+
+## DD240 The app speaks English and is ready for more languages
+
+**Decision:** Every text the app shows comes from one file per language. M1 writes English only.
+
+**Reason:** Chosen by the human on 2026-12-03. In a public repository another language is then a translation and not a code change.
+
+**Rules out:** Texts written into the screens' code.

@@ -90,7 +90,7 @@ sequenceDiagram
 ## Timing
 
 - Reading the folders: one call per picked folder; pCloud calls a full recursive listing inexpensive. The time for the user's library is measured in M1.
-- Indexing: a few hundred kilobytes and a model run per photo. The number of nights for the user's library is measured in M1; it is not known today.
+- Indexing: a few hundred kilobytes per item in M1; from the clean-up milestone on also the large thumbnail, and from the persons milestone a model run per photo (DD220). The number of nights for the user's library is measured in M1; it is not known today.
 - Change check: at each start of the app, and every 12 hours as a scheduled job on any connection, charging or not, so a new item appears within a day. After 6 months without one, pCloud requires reading the folders anew.
 - Throwback pick: once a day as a scheduled job that needs no connection (DD110).
 
@@ -99,7 +99,7 @@ sequenceDiagram
 | What fails | What the app does |
 |---|---|
 | No connection | Timeline and search work from the phone; opening an item shows its thumbnail; trashing is not offered. |
-| pCloud answers with an error or slowly | The step is retried later with growing pauses; indexing moves to the next item after three failures and comes back to it in the next run. |
+| pCloud answers with an error or slowly | The step is retried later with growing pauses; indexing moves to the next item when a part of it failed and comes back to it in the next run. When the part has failed on three different days, the item is counted as "not indexable" until it changes in pCloud or the user runs indexing by hand. |
 | Android stops indexing | The next run continues after the last finished step. |
 | pCloud makes no thumbnail for an item | It appears in the timeline with a placeholder and still gets its checksum, capture date, place and duplicate suggestions; faces, look-alikes and low-quality judgement are skipped, and the progress display counts it as "partly indexed". |
 | An item's file cannot be read | It appears in the timeline under the next best date (DD200) and is counted as "not indexable". |

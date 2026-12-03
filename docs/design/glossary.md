@@ -70,6 +70,10 @@ The app's main screen: all items of the library ordered by when they were taken,
 The person who uses the app with their own pCloud account; exactly one per installation.
 - Avoid: owner, account holder
 
+## Maintainer
+Someone who builds the app and looks after its repository. The one who can tell whether a build, a check or a test of an assumption is done; never a role inside the app.
+- Avoid: developer, contributor (for this meaning)
+
 ## Thumbnail
 The small version of an item that the timeline and search show and that the app keeps on the phone so both work offline.
 - Avoid: preview, tile, small picture; thumbnail (for a leftover thumbnail file in the library)

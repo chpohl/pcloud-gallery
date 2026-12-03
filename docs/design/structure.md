@@ -30,7 +30,8 @@ pcloud-gallery/
 Rules:
 
 - A `feature` package may use `core` packages, never another `feature` package; what two features share moves to `core`.
-- Only `core/pcloud` knows pCloud's interface, so tests of everything else run against a stand-in for pCloud.
+- Only `core/pcloud` knows pCloud's interface, so tests of everything else run against a stand-in for pCloud, which `core/pcloud` provides; a story that adds a call to `core/pcloud` adds its answer to the stand-in.
 - Rules that decide about the user's items (which are duplicates, look-alikes or low-quality, what to keep, what a throwback may show) are plain Dart without Flutter or phone parts, so they are tested on a computer without a phone.
 - Code that exists only for one kind of phone (background scheduling, notifications) sits behind one interface per purpose in `core`, with the Android side built first.
+- A test of an assumption about pCloud (what a call really does on a real account) is a Dart command-line program in `packages/core/pcloud/tool/`, run by hand with a token from an environment variable; it prints no file names and no token.
 - Names in code follow [glossary.md](glossary.md): `Item`, `Library`, `Suggestion`, `Throwback`, `Person`, `Place`, `Thumbnail`.
