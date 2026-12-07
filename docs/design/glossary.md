@@ -1,6 +1,6 @@
 # Glossary
 
-The domain terms of pcloud-gallery, chosen by the human. A word under **Avoid** never names this thing.
+The domain terms of cumuvue, chosen by the human. A word under **Avoid** never names this thing.
 
 ## Library
 Everything the app shows: all photos and videos in the pCloud folders the user picked, including their subfolders, now and later, taken together. The user can change the picked folders at any time; an item that leaves the library leaves the timeline, search and suggestions.

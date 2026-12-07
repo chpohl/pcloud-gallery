@@ -1,0 +1,35 @@
+#!/bin/sh
+# Fails when an app file is not a valid release build: when it holds a marker
+# of tool/test-only-markers.txt, or has the wrong application id or lowest
+# Android version. Run in the build environment:
+#   tool/in-container tool/check-release-build [app file]
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+apk=${1:-$here/../app/build/app/outputs/flutter-apk/app-prod-release.apk}
+aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -n 1)
+unpacked=$(mktemp -d)
+trap 'rm -rf "$unpacked"' EXIT
+unzip -q "$apk" -d "$unpacked"
+
+failed=0
+badging=$("$aapt2" dump badging "$apk")
+for expected in "package: name='io.github.chpohl.cumuvue' " "minSdkVersion:'29'"; do
+  if ! printf '%s\n' "$badging" | grep -qF -- "$expected"; then
+    echo "FAIL: the app file does not state $expected" >&2
+    failed=1
+  fi
+done
+while IFS= read -r marker; do
+  case "$marker" in '' | '#'*) continue ;; esac
+  found=$(grep -rlaF -- "$marker" "$unpacked") && status=0 || status=$?
+  if [ "$status" -gt 1 ]; then
+    echo "FAIL: could not search the app file for '$marker'" >&2
+    failed=1
+  elif [ "$status" -eq 0 ]; then
+    echo "FAIL: test-only marker '$marker' is in:" >&2
+    printf '%s\n' "$found" | sed "s|^$unpacked/|  |" >&2
+    failed=1
+  fi
+done < "$here/test-only-markers.txt"
+[ "$failed" -eq 0 ] && echo "OK: $(basename "$apk") is a clean release build"
+exit "$failed"

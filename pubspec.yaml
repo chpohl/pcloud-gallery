@@ -1,0 +1,20 @@
+name: cumuvue_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - app
+  - packages/core/pcloud
+  - packages/core/index
+  - packages/core/library
+  - packages/core/indexing
+  - packages/core/thumbnails
+  - packages/core/userdecisions
+  - packages/core/ui
+  - packages/feature/setup
+  - packages/feature/timeline
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

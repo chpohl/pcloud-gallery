@@ -1,0 +1,7 @@
+name: cumuvue_thumbnails
+description: "The thumbnail store."
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0

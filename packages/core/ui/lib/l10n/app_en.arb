@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appName": "cumuvue",
+  "@appName": {
+    "description": "The app's name, as the start screen and the task switcher show it."
+  }
+}

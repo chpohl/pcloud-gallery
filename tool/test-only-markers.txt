@@ -1,0 +1,5 @@
+# What only the test build may hold, one marker per line. A marker is a piece
+# of text that ends up in the app file with the part it stands for:
+# a text constant of the Dart code, the file name of a native library, or a
+# Java or Kotlin package in the form io/github/example.
+cumuvue-test-build

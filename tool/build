@@ -1,0 +1,11 @@
+#!/bin/sh
+# Builds the Android app file in the build environment: tool/build release|test
+set -eu
+case "${1:-}" in
+  release) flavor=prod target=lib/main.dart ;;
+  test) flavor=qa target=lib/main_qa.dart ;;
+  *) echo "usage: tool/build release|test" >&2; exit 2 ;;
+esac
+"$(dirname "$0")/in-container" sh -c \
+  "cd app && flutter build apk --flavor $flavor --target $target"
+echo "Built app/build/app/outputs/flutter-apk/app-$flavor-release.apk"

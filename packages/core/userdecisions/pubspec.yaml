@@ -1,0 +1,7 @@
+name: cumuvue_userdecisions
+description: "The user decisions and where they are saved."
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0

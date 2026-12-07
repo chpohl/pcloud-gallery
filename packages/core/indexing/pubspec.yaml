@@ -1,0 +1,7 @@
+name: cumuvue_indexing
+description: "The indexer and its steps."
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0

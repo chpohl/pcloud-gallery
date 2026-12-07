@@ -1,0 +1,7 @@
+name: cumuvue_setup
+description: "Login, picking folders, settings and indexing progress."
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0

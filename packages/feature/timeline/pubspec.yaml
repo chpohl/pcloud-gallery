@@ -1,0 +1,7 @@
+name: cumuvue_timeline
+description: "The timeline and the item viewer."
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
