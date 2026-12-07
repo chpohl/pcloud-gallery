@@ -22,11 +22,11 @@ tool/build test      # the test build:    app/build/app/outputs/flutter-apk/app-
 
 The first run takes long, because it downloads the build environment that [tool/Dockerfile](tool/Dockerfile) describes: Flutter 3.50.2, Java 21 and the Android packages named there (platform 36, build tools 36.0.0, NDK 28.2). Install an app file on a phone with `adb install <app file>`. The test build may hold parts for testing and installs beside the release build as "cumuvue test".
 
-Any other command runs in the same environment through `tool/in-container`:
+Any other Flutter command runs in the same environment through `tool/in-container`; the check on the release build needs only `unzip`:
 
 ```sh
 tool/in-container sh -c 'cd app && flutter test'   # the tests
-tool/in-container tool/check-release-build         # the release build holds nothing of the test build
+tool/check-release-build                           # the release build holds nothing of the test build
 ```
 
 With those tools installed on your own machine, the builds are `flutter build apk --flavor prod` and `flutter build apk --flavor qa --target lib/main_qa.dart`, run in `app/`.

@@ -30,7 +30,7 @@ pcloud-gallery/
 
 Rules:
 
-- A package's Dart name is its folder's name after `cumuvue_`, as in `cumuvue_library`, because `library` alone is a reserved word in Dart and names such as `ui` are taken by public packages.
+- A package's Dart name is `cumuvue_` followed by its folder's name, as in `cumuvue_library`, because `library` alone is a reserved word in Dart and names such as `ui` are taken by public packages.
 - A `feature` package may use `core` packages, never another `feature` package; what two features share moves to `core`.
 - Only `core/pcloud` knows pCloud's interface, so tests of everything else run against a stand-in for pCloud, which `core/pcloud` provides; the story that creates the stand-in gives it an answer for every call `core/pcloud` holds by then, and every story that adds a call afterwards adds its answer.
 - Rules that decide about the user's items (which are duplicates, look-alikes or low-quality, what to keep, what a throwback may show) are plain Dart without Flutter or phone parts, so they are tested on a computer without a phone.
