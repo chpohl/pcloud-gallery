@@ -1,3 +1,6 @@
+# The Dart files generated from the language files are committed, because a
+# build started in app/ does not generate them. After changing a language
+# file, run flutter pub get in the checkout's top folder and commit the result.
 arb-dir: lib/l10n
 template-arb-file: app_en.arb
 output-dir: lib/l10n

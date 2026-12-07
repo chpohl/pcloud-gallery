@@ -9,6 +9,3 @@ local.properties
 *.iml
 .idea/
 .flutter-plugins-dependencies
-
-# Generated from the language files by flutter pub get
-packages/core/ui/lib/l10n/app_localizations*.dart
