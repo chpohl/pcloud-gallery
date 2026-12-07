@@ -90,3 +90,13 @@ What the user enters and the app cannot work out again: which folders are picked
 The moment an item was photographed or filmed, as the camera stored it inside the file. The timeline orders by it. It is not the date pCloud holds for the file, which is often the upload time.
 - Avoid: date taken, shot date
 - Code: `exif_capture_ts` (the Python tool's column)
+
+## Release build
+The build of the app that users get.
+- Avoid: production build
+- Code: `prod` (the Android flavor)
+
+## Test build
+A build of the same code that may hold extra parts for testing and installs on a phone beside the release build (DD250).
+- Avoid: debug build, dev build
+- Code: `qa` (the Android flavor), `main_qa.dart` (its start file)

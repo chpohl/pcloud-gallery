@@ -1,6 +1,6 @@
 # Research
 
-Outside facts for the design of pcloud-gallery, gathered on 2026-12-03. A claim marked **unconfirmed** rests on one source or on inference. Doc pages without a date count as read on that day.
+Outside facts for the design of cumuvue, gathered on 2026-12-03. A claim marked **unconfirmed** rests on one source or on inference. Doc pages without a date count as read on that day.
 
 ## Answer
 

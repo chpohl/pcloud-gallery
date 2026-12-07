@@ -221,7 +221,7 @@ A photo edited outside the app has a new checksum and counts as a new item: its 
 
 **Rules out:** Texts written into the screens' code.
 
-**Accepted limit:** The name under the app's icon is not a translated text. Android reads it from the app's Android configuration, so the name stands there and in the language files.
+**Accepted limit:** The name under the app's icon is a proper name and is not translated. Android cannot read it from the language files, so it stands in the app's Android configuration as well. Accepted by the human on 2026-12-07.
 
 ## DD250 The app is built in a container, as a release build and a test build
 

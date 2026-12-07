@@ -30,8 +30,10 @@ RUN curl -fsSL -o /tmp/tools.zip \
          "ndk;28.2.13676358" > /dev/null
 
 RUN git clone --depth 1 --branch $FLUTTER_VERSION https://github.com/flutter/flutter.git $FLUTTER_HOME \
-    && git config --system --add safe.directory '*' \
-    && flutter config --no-analytics --no-cli-animations \
+    && git config --system --add safe.directory '*'
+
+# A step of its own, so a broken download does not repeat the clone.
+RUN flutter config --no-analytics --no-cli-animations \
     && flutter precache --android
 
 WORKDIR /work
