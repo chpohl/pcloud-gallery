@@ -1,0 +1,37 @@
+#!/bin/sh
+# Tries both builds on the Android device or emulator that adb sees:
+#   tool/emulator-test [earlier release app file]
+# Installs the release build and the test build side by side, starts each and
+# fails unless its start screen shows the app's name. Given an earlier release
+# app file, installs it first, so the release build must install over it.
+# Leaves a screenshot of each start screen in app/build/screenshots.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+apks=$root/app/build/app/outputs/flutter-apk
+shots=$root/app/build/screenshots
+mkdir -p "$shots"
+
+# Starts the package and waits until a part of its screen is labelled "cumuvue".
+shows_name() {
+  adb shell monkey -p "$1" -c android.intent.category.LAUNCHER 1 > /dev/null
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    sleep 3
+    adb shell uiautomator dump /sdcard/screen.xml > /dev/null 2>&1 || continue
+    if adb shell cat /sdcard/screen.xml \
+      | grep -q "package=\"$1\"[^>]*content-desc=\"cumuvue\""; then
+      adb exec-out screencap -p > "$shots/$1.png"
+      echo "OK: $1 shows its start screen"
+      return 0
+    fi
+  done
+  echo "FAIL: $1 did not show a start screen with the app's name" >&2
+  return 1
+}
+
+if [ -n "${1:-}" ]; then
+  adb install "$1"
+fi
+adb install -r "$apks/app-prod-release.apk"
+adb install -r "$apks/app-qa-release.apk"
+shows_name io.github.chpohl.cumuvue
+shows_name io.github.chpohl.cumuvue.test

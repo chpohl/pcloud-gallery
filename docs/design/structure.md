@@ -23,6 +23,7 @@ pcloud-gallery/
       search/             combined search
       throwbacks/         Throwback picker, notification, settings
   tool/                   the build environment and the build's commands and checks (DD250)
+  .github/workflows/      the automatic runs on GitHub
   docs/design/            these design docs
   LICENSE                 AGPL-3.0
   workflow.md

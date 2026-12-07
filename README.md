@@ -29,6 +29,8 @@ tool/in-container sh -c 'cd app && flutter test'   # the tests
 tool/check-release-build                           # the release build holds nothing of the test build
 ```
 
+On every pull request, [an automatic run](.github/workflows/emulator.yml) builds both builds from a clean checkout and tries them on an emulated Android 10 phone with `tool/emulator-test`; the run keeps a screenshot of each start screen.
+
 With those tools installed on your own machine, the builds are `flutter build apk --flavor prod` and `flutter build apk --flavor qa --target lib/main_qa.dart`, run in `app/`.
 
 Licence: [AGPL-3.0](LICENSE).
