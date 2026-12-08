@@ -20,8 +20,8 @@ jobs:
           tool/build release
           cp app/build/app/outputs/flutter-apk/app-prod-release.apk "$RUNNER_TEMP/earlier.apk"
 
-      # A second build from nothing, in a new container: it installs over the
-      # first only if both carry the same signing key.
+      # A second build of the same code in a new container: it installs over
+      # the first only if the signing key was kept between the two containers.
       - name: Build both builds again
         run: |
           tool/in-container rm -rf app/build
