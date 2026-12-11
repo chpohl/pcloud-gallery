@@ -1,0 +1,7 @@
+name: cumuvue_index
+description: "The index: the database on the phone, its tables and queries."
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0

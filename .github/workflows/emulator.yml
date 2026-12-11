@@ -1,0 +1,62 @@
+# Builds both builds from a clean checkout with the README's commands and
+# tries them on an emulated Android 10 phone, the lowest version supported.
+name: Build and try on an emulated phone
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the release build
+        run: |
+          tool/build release
+          cp app/build/app/outputs/flutter-apk/app-prod-release.apk "$RUNNER_TEMP/earlier.apk"
+
+      # A second build of the same code in a new container: it installs over
+      # the first only if the signing key was kept between the two containers.
+      - name: Build both builds again
+        run: |
+          tool/in-container rm -rf app/build
+          tool/build release
+          tool/build test
+          # The container writes as root; the later steps write here too.
+          sudo chown -R "$(id -u)" app/build
+
+      - name: Run the tests
+        run: tool/in-container sh -c 'cd app && flutter test'
+
+      - name: Check the release build for parts of the test build
+        run: |
+          tool/check-release-build
+          if tool/check-release-build app/build/app/outputs/flutter-apk/app-qa-release.apk; then
+            echo "The check did not fail on the test build" >&2
+            exit 1
+          fi
+
+      - name: Let the emulator use hardware virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Try both builds on the emulated phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          script: tool/emulator-test "$RUNNER_TEMP/earlier.apk"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: start-screens
+          path: app/build/screenshots

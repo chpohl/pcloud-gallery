@@ -1,0 +1,23 @@
+name: cumuvue
+description: Start-up, navigation and wiring of the app.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cumuvue_ui:
+    path: ../packages/core/ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  default-flavor: prod

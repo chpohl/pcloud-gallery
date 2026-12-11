@@ -1,0 +1,2 @@
+/// The thumbnail store.
+library;

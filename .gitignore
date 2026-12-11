@@ -1,2 +1,11 @@
 docs/design/log.md
 docs/design/.plan/
+
+# Flutter and Android build output
+.dart_tool/
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+.flutter-plugins-dependencies

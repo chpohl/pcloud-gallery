@@ -56,8 +56,6 @@ Settled in [design-decisions.md](design-decisions.md) except for what only a tes
 - How many items the user's picked folders hold and how many nights the first indexing takes.
 - Whether the pCloud app uploads an item again after it was trashed while the phone still holds its copy.
 
-Open until a public release is planned: whether the name "pcloud-gallery" may be kept, since it contains pCloud's trademark and pCloud publishes no rules for such apps.
-
 ## Done when
 
 On the user's phone, against the user's library:

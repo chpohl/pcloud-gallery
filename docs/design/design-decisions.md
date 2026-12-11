@@ -205,13 +205,13 @@ A photo edited outside the app has a new checksum and counts as a new item: its 
 
 **Accepted limit:** Each later milestone starts with a further run of some nights before its results are complete.
 
-## DD230 What is hard to rename carries a neutral name
+## DD230 The app is named cumuvue
 
-**Decision:** The Android application id, the return address registered with pCloud for the login, and the app's folder in the user's pCloud account (DD180) carry a name that does not contain "pcloud". The human chooses that name in the story that sets up the project, and it is written here. The name shown to the user and the repository stay "pcloud-gallery" for now.
+**Decision:** The app's name is "cumuvue", everywhere the app names itself: the name shown to the user, the names in the code, the Android application id `io.github.chpohl.cumuvue`, and later the return address registered with pCloud for the login and the app's folder in the user's pCloud account (DD180). The test build (DD250) carries the application id `io.github.chpohl.cumuvue.test`. The lowest Android version the app supports is Android 10 (API level 29). "pCloud" appears only where pCloud itself is meant, such as the package `core/pcloud`. The repository keeps the name `pcloud-gallery` until the human renames it.
 
-**Reason:** Chosen by the human on 2026-12-03. The shown name may have to change before a public release because it contains pCloud's trademark; a changed application id would strand installed apps, and a changed folder would strand saved user decisions.
+**Reason:** Chosen by the human on 2026-12-06. A name containing pCloud's trademark might have to change before a public release; a changed application id would strand installed apps, and a changed folder would strand saved user decisions. A web search on that day found no app, product or trademark named "cumuvue"; the trademark registers of the EU and the US were not queried, which is due before a public release. Android 10 was chosen over older versions to spare later stories special cases.
 
-**Rules out:** "pcloud" in any identifier an installed app or a saved file depends on.
+**Rules out:** "pcloud" in any name of the app or in any identifier an installed app or a saved file depends on.
 
 ## DD240 The app speaks English and is ready for more languages
 
@@ -220,3 +220,15 @@ A photo edited outside the app has a new checksum and counts as a new item: its 
 **Reason:** Chosen by the human on 2026-12-03. In a public repository another language is then a translation and not a code change.
 
 **Rules out:** Texts written into the screens' code.
+
+**Accepted limit:** The name under the app's icon is a proper name and is not translated. Android cannot read it from the language files, so it stands in the app's Android configuration as well. Accepted by the human on 2026-12-07.
+
+## DD250 The app is built in a container, as a release build and a test build
+
+**Decision:** `tool/Dockerfile` describes the build environment and pins the versions of Flutter, Java and the Android tools; `tool/build` builds the app inside it, and automatic runs on pull requests build and check in the same environment. There are two builds of the same code: the release build, and the test build, which may hold extra parts for testing and installs beside the release build under its own application id (DD230). Code that only the test build needs is plain Dart reached only from the test build's start file, `app/lib/main_qa.dart`. `tool/check-release-build` fails when the release build's app file holds anything listed in `tool/test-only-markers.txt`; whoever adds a test-only part adds its marker there. Whether the app installs and starts is tried on an emulated phone and not by hand: an automatic run on GitHub builds both builds from a clean checkout and runs `tool/emulator-test` on an emulated Android 10 phone; the emulated phone runs on GitHub's machine itself, outside the container.
+
+**Reason:** Chosen by the human on 2026-12-06: a maintainer needs only Docker, and every machine builds with the same tools. The human installs the app on their own phone only once it is worth using, and an emulated phone needs hardware virtualisation, which a container on the maintainer's Mac does not get and GitHub's machines have. Flutter adds the native code of every plugin to every build of an app, so a plugin cannot be kept out of the release build; plain Dart that the release build's start file never reaches is left out by the compiler.
+
+**Rules out:** A plugin or native library used only by the test build, without a new decision. A build that depends on tools installed on the maintainer's machine.
+
+**Accepted limit:** Both builds are signed with the key Android's build tools create once per machine, which `tool/in-container` keeps in a Docker volume, so an app built on one machine does not install over one built on another. A shared release key is decided when a public release is planned.

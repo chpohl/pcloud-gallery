@@ -1,0 +1,7 @@
+name: cumuvue_pcloud
+description: "The pCloud client: the only code that knows pCloud's interface."
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
