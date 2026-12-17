@@ -25,7 +25,8 @@ The first run takes long, because it downloads the build environment that [tool/
 Any other Flutter command runs in the same environment through `tool/in-container`; the check on the release build needs only `unzip`:
 
 ```sh
-tool/in-container sh -c 'cd app && flutter test'   # the tests
+tool/in-container sh -c 'cd app && flutter test'   # the app's tests
+tool/in-container sh -c 'cd packages/core/pcloud && dart test'   # the pCloud client's tests
 tool/check-release-build                           # the release build holds nothing of the test build
 ```
 

@@ -54,7 +54,7 @@ class RemoteFolder {
   final int id;
   final String name;
 
-  /// Empty when the listing did not ask for what lies inside.
+  /// Both empty when the listing did not ask for what lies inside.
   final List<RemoteFolder> folders;
   final List<RemoteFile> files;
 }
@@ -87,14 +87,15 @@ class PCloudClient {
     } on FormatException {
       throw _unreadable('HTTP status ${response.statusCode}, no JSON');
     }
-    if (answer case {'result': 0}) {
-      return answer as Map<String, dynamic>;
+    switch (answer) {
+      case {'result': 0}:
+        return answer as Map<String, dynamic>;
+      case {'result': final int result}:
+        final error = answer['error'];
+        throw PCloudException(result, error is String ? error : '');
+      default:
+        throw _unreadable('HTTP status ${response.statusCode}, no result');
     }
-    if (answer case {'result': final int result}) {
-      final error = answer['error'];
-      throw PCloudException(result, error is String ? error : '');
-    }
-    throw _unreadable('HTTP status ${response.statusCode}, no result');
   }
 
   /// The folder with pCloud's number [folderId] (0 is the top folder) and

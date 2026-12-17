@@ -41,12 +41,12 @@ void main() {
       onRequest: (request) => sent = request,
     );
 
-    final answer = await client.call('somemethod', {'folderid': '7'});
+    final answer = await client.call('listfolder', {'folderid': '7'});
 
     expect(answer['answer'], 42);
     expect(sent.url.scheme, 'https');
     expect(sent.url.host, 'api.pcloud.com');
-    expect(sent.url.path, '/somemethod');
+    expect(sent.url.path, '/listfolder');
     expect(sent.url.queryParameters, {'folderid': '7'});
     expect(sent.headers['authorization'], 'Bearer $token');
     expect(sent.url.toString(), isNot(contains(token)));
@@ -121,7 +121,7 @@ void main() {
     for (final client in [
       clientAnswering('<html>gateway timeout</html>', status: 504),
       clientAnswering('not json'),
-      clientAnswering({'result': 0, 'metadata': 'unexpected'}),
+      clientAnswering({'result': 0}),
       clientAnswering({
         'result': 0,
         'metadata': {
