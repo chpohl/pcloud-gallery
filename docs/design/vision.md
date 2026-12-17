@@ -50,7 +50,7 @@ Out:
 Settled in [design-decisions.md](design-decisions.md) except for what only a test can show. These tests are the first stories of M1:
 
 - That a delete through pCloud's interface lands in pCloud's trash and can be restored (DD190). pCloud's documentation and rclone's say so; no test was made.
-- That an app registered with pCloud can read picked folders anywhere in the account, and what registering requires.
+- Which folders a registration with pCloud reaches and what registering requires: settled by a test in DD260 (every folder of the account).
 - That pCloud's file links accept partial downloads at any position, and which file types get thumbnails from pCloud (DD130). A file pCloud lists as image or video is an item either way; without a thumbnail it shows a placeholder.
 - That indexing can run from Flutter in the background with the screen off (DD060).
 - How many items the user's picked folders hold and how many nights the first indexing takes.

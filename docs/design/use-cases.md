@@ -4,7 +4,7 @@ One actor: the user. Each use case names the milestone it belongs to (DD050 in [
 
 ## UC010 Connect the app to pCloud
 
-*M1 Viewer.* The user starts the app, logs in on pCloud's own login page and returns to the app. The app works for accounts in both pCloud regions. If user decisions exist in the account (UC130), the app takes them over.
+*M1 Viewer.* Before the first login the user registers an app of their own with pCloud and enters its client id in the app (DD260). The user starts the app, logs in on pCloud's own login page and returns to the app. The app works for accounts in both pCloud regions. If user decisions exist in the account (UC130), the app takes them over.
 
 ## UC020 Pick the folders of the library
 

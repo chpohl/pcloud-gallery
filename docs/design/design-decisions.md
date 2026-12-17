@@ -207,7 +207,7 @@ A photo edited outside the app has a new checksum and counts as a new item: its 
 
 ## DD230 The app is named cumuvue
 
-**Decision:** The app's name is "cumuvue", everywhere the app names itself: the name shown to the user, the names in the code, the Android application id `io.github.chpohl.cumuvue`, and later the return address registered with pCloud for the login and the app's folder in the user's pCloud account (DD180). The test build (DD250) carries the application id `io.github.chpohl.cumuvue.test`. The lowest Android version the app supports is Android 10 (API level 29). "pCloud" appears only where pCloud itself is meant, such as the package `core/pcloud`. The repository keeps the name `pcloud-gallery` until the human renames it.
+**Decision:** The app's name is "cumuvue", everywhere the app names itself: the name shown to the user, the names in the code, the Android application id `io.github.chpohl.cumuvue`, the return addresses registered with pCloud for the login (DD260), and later the app's folder in the user's pCloud account (DD180). The test build (DD250) carries the application id `io.github.chpohl.cumuvue.test`. The lowest Android version the app supports is Android 10 (API level 29). "pCloud" appears only where pCloud itself is meant, such as the package `core/pcloud`. The repository keeps the name `pcloud-gallery` until the human renames it.
 
 **Reason:** Chosen by the human on 2026-12-06. A name containing pCloud's trademark might have to change before a public release; a changed application id would strand installed apps, and a changed folder would strand saved user decisions. A web search on that day found no app, product or trademark named "cumuvue"; the trademark registers of the EU and the US were not queried, which is due before a public release. Android 10 was chosen over older versions to spare later stories special cases.
 
@@ -232,3 +232,29 @@ A photo edited outside the app has a new checksum and counts as a new item: its 
 **Rules out:** A plugin or native library used only by the test build, without a new decision. A build that depends on tools installed on the maintainer's machine.
 
 **Accepted limit:** Both builds are signed with the key Android's build tools create once per machine, which `tool/in-container` keeps in a Docker volume, so an app built on one machine does not install over one built on another. A shared release key is decided when a public release is planned.
+
+## DD260 Every user registers their own app with pCloud
+
+**Decision:** The repository and every build hold no client id. Whoever uses the app registers an app of their own in [pCloud's app console](https://docs.pcloud.com/my_apps/) and enters its client id in the app at login; the app keeps it on the phone. Such a registration holds:
+
+- access to all folders, with write access, which trashing (DD190) and saving the user decisions (DD180) need;
+- "Allow implicit grant" switched on, which is the login without a secret;
+- the return addresses `io.github.chpohl.cumuvue:/login` for the release build and `io.github.chpohl.cumuvue.test:/login` for the test build, each the build's application id (DD230) as the address's scheme, and `http://localhost/cumuvue` for a maintainer who logs in from a browser on a computer to get a token by hand.
+
+The name of a registration is of no consequence to the app and can be changed later.
+
+**Reason:** Chosen by the human on 2026-12-11. rclone's shared client id stopped working in 2026 ([research.md](research.md#login)); with one registration per user nobody can switch the app off for everyone, and nothing in a public repository can be misused under the maintainer's name.
+
+What registering took, found by the maintainer between 2026-12-12 and 2026-12-17:
+
+- The form for a new app asks for a name, a publisher, a description, the access (a specific folder or all folders, and whether to write), and optionally an icon or a website.
+- The access of an existing registration cannot be changed. The maintainer's earlier registration was limited to a specific folder, so it could not be taken over and a new one was made.
+- A new registration is approved by pCloud before it can be used; for the maintainer's that took 1 to 2 days.
+- The console accepted all three return addresses. The login from a browser used the third; the two of the app are first used by the login inside the app. A login that names a return address the registration does not hold is refused with "This 'redirect_uri' is not autorized."
+- The name can still be edited after the approval.
+- With a token from this registration's login without a secret, `packages/core/pcloud/tool/list_folder.dart` listed the account's top folder (14 folders and 1 file, which the maintainer recognised as the account's own top level) and, with everything below it, a folder the maintainer picked and the app did not create (2,155 files). So the login reaches the folders of the account and not a folder of the app's own; with access to all folders, nothing found limits which.
+- pCloud accepts the token in the header `Authorization: Bearer`, which the [overview of the login](https://docs.pcloud.com/methods/oauth_2.0/index.html) documents and the pages of the single calls do not; the run above used it.
+
+**Rules out:** A client id in the repository, in a build variable or in an app file handed out. A registration limited to a folder of the app's own.
+
+**Accepted limit:** A new user spends some minutes in pCloud's app console and then waits for pCloud's approval before the first login.

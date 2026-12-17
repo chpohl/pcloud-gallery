@@ -2,6 +2,8 @@
 # Runs a command in the build environment of tool/Dockerfile, from the
 # checkout's top folder: tool/in-container <command> [arguments]
 # Downloads and the signing key are kept in Docker volumes between runs.
+# PCLOUD_TOKEN and PCLOUD_HOSTNAME are passed on when set, for the programs in
+# packages/core/pcloud/tool/.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 docker build --quiet --platform linux/amd64 --tag cumuvue-build "$root/tool" > /dev/null
@@ -9,4 +11,5 @@ exec docker run --rm --platform linux/amd64 \
   --volume "$root":/work \
   --volume cumuvue-cache:/cache \
   --volume cumuvue-signing:/root/.android \
+  --env PCLOUD_TOKEN --env PCLOUD_HOSTNAME \
   cumuvue-build "$@"

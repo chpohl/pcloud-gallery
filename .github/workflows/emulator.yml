@@ -31,7 +31,9 @@ jobs:
           sudo chown -R "$(id -u)" app/build
 
       - name: Run the tests
-        run: tool/in-container sh -c 'cd app && flutter test'
+        run: |
+          tool/in-container sh -c 'cd app && flutter test'
+          tool/in-container sh -c 'cd packages/core/pcloud && dart test'
 
       - name: Check the release build for parts of the test build
         run: |
