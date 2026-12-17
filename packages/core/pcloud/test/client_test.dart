@@ -30,7 +30,7 @@ void main() {
   test('a region is found by the host name of the login answer', () {
     expect(Region.fromHostname('api.pcloud.com'), Region.us);
     expect(Region.fromHostname('eapi.pcloud.com'), Region.eu);
-    expect(() => Region.fromHostname('example.com'), throwsArgumentError);
+    expect(Region.fromHostname('example.com'), isNull);
   });
 
   test('a call goes to the region with the token in the header only', () async {

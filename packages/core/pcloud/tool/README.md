@@ -38,4 +38,4 @@ tool/in-container sh -c 'cd packages/core/pcloud && dart run tool/list_folder.da
 unset PCLOUD_TOKEN PCLOUD_HOSTNAME
 ```
 
-It prints how many folders and files lie directly in the account's top folder, and how many lie anywhere below the given folder; folders that others share with the account count too. When pCloud refuses a listing it prints pCloud's error number instead (0 for an answer it cannot read); when pCloud cannot be reached it prints only the kind of failure.
+It prints how many folders and files lie directly in the account's top folder, and how many lie anywhere below the given folder. By [pCloud's documentation](https://docs.pcloud.com/methods/folder/listfolder.html) folders that others share with the account are listed too. When pCloud refuses a listing it prints pCloud's error number instead (0 for an answer it cannot read); when pCloud cannot be reached it prints only the kind of failure.

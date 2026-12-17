@@ -12,16 +12,11 @@ enum Region {
 
   final String hostname;
 
-  /// The region of the `hostname` in pCloud's login answer. Any other host is
-  /// refused, so a token is never sent anywhere but to pCloud.
-  static Region fromHostname(String hostname) => values.firstWhere(
-    (region) => region.hostname == hostname,
-    orElse: () => throw ArgumentError.value(
-      hostname,
-      'hostname',
-      'not one of ${values.map((region) => region.hostname).join(', ')}',
-    ),
-  );
+  /// The region of the `hostname` in pCloud's login answer, or null for any
+  /// other host. A client needs a region, so a token is never sent anywhere
+  /// but to pCloud.
+  static Region? fromHostname(String hostname) =>
+      values.where((region) => region.hostname == hostname).firstOrNull;
 }
 
 /// pCloud refused a call, or answered with something that cannot be read.

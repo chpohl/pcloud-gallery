@@ -249,12 +249,12 @@ What registering took, found by the maintainer between 2026-12-12 and 2026-12-17
 
 - The form for a new app asks for a name, a publisher, a description, the access (a specific folder or all folders, and whether to write), and optionally an icon or a website.
 - The access of an existing registration cannot be changed. The maintainer's earlier registration was limited to a specific folder, so it could not be taken over and a new one was made.
-- A new registration is approved by pCloud before it can be used; that took 1 to 2 days.
-- The console accepted all three return addresses. A login that names a return address the registration does not hold is refused with "This 'redirect_uri' is not autorized."
+- A new registration is approved by pCloud before it can be used; for the maintainer's that took 1 to 2 days.
+- The console accepted all three return addresses. The login from a browser used the third; the two of the app are first used by the login inside the app. A login that names a return address the registration does not hold is refused with "This 'redirect_uri' is not autorized."
 - The name can still be edited after the approval.
-- With a token from this registration's login without a secret, `packages/core/pcloud/tool/list_folder.dart` listed the account's top folder (14 folders) and, with everything below it, a folder of photos the app did not create (2,155 files). So every folder of the account can be listed.
+- With a token from this registration's login without a secret, `packages/core/pcloud/tool/list_folder.dart` listed the account's top folder (14 folders and 1 file, which the maintainer recognised as the account's own top level) and, with everything below it, a folder the maintainer picked and the app did not create (2,155 files). So the login reaches the folders of the account and not a folder of the app's own; with access to all folders, nothing found limits which.
 - pCloud accepts the token in the header `Authorization: Bearer`, which the [overview of the login](https://docs.pcloud.com/methods/oauth_2.0/index.html) documents and the pages of the single calls do not; the run above used it.
 
 **Rules out:** A client id in the repository, in a build variable or in an app file handed out. A registration limited to a folder of the app's own.
 
-**Accepted limit:** A new user spends some minutes in pCloud's app console and then waits a day or two for pCloud's approval before the first login.
+**Accepted limit:** A new user spends some minutes in pCloud's app console and then waits for pCloud's approval before the first login.

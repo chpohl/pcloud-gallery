@@ -13,9 +13,7 @@ Future<void> main(List<String> arguments) async {
       : null;
   // The values are never printed: a token pasted into the wrong variable
   // must not reach the screen.
-  final region = Region.values
-      .where((region) => region.hostname == hostname)
-      .firstOrNull;
+  final region = hostname == null ? null : Region.fromHostname(hostname);
   if (token == null || region == null || folderId == null) {
     stderr.writeln(
       'usage: PCLOUD_TOKEN=... PCLOUD_HOSTNAME=api.pcloud.com|eapi.pcloud.com '
@@ -33,7 +31,7 @@ Future<void> main(List<String> arguments) async {
     );
     final inside = _count(await client.listFolder(folderId, recursive: true));
     stdout.writeln(
-      'Folder $folderId: ${inside.folders} folders, ${inside.files} files '
+      'Given folder: ${inside.folders} folders, ${inside.files} files '
       'below it',
     );
   } on PCloudException catch (e) {
