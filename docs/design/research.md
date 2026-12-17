@@ -105,7 +105,7 @@ Outside facts for the design of cumuvue, gathered on 2026-12-03. A claim marked 
 ## Gaps
 
 - Speed and accuracy of face grouping on a mid-range phone; no source measured it.
-- Whether an app registered with pCloud can reach picked folders anywhere in the account or only a folder of its own, and whether registration needs approval.
+- Whether an app registered with pCloud can reach picked folders anywhere in the account or only a folder of its own, and whether registration needs approval: answered by a test, see DD260 in [design-decisions.md](design-decisions.md#dd260-every-user-registers-their-own-app-with-pcloud).
 - Whether file links accept partial downloads, which would let capture date and GPS be read without the whole file.
 - Whether HEIC files and videos get thumbnails.
 - Any official rate limit or download quota.
